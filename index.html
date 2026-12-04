@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>CODLETICS — Build Intelligent Systems</title>
+<meta name="description" content="CODLETICS is a software engineering company building intelligent, efficient, and reliable digital systems."/>
+<meta property="og:title" content="CODLETICS — Build Intelligent Systems"/><link rel="icon" type="image/png" href="/favicon.png"/><link rel="icon" href="/favicon.ico" sizes="any"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/><meta name="theme-color" content="#080808"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Michroma&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ── Preloader ────────────────────────────────────────────── */
+.preloader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#080808;transition:transform 900ms cubic-bezier(.22,1,.36,1)}
+.preloader.is-leaving{transform:translateY(-100%)}
+.preloader.is-done{display:none}
+.pre-stage{display:flex;flex-direction:column;align-items:center;transition:opacity 360ms cubic-bezier(.22,1,.36,1),transform 360ms cubic-bezier(.22,1,.36,1)}
+.is-leaving .pre-stage{opacity:0;transform:translateY(-8px)}
+
+/* Mark — logo icon */
+.pre-mark{width:96px;height:auto;display:block;overflow:visible}
+.pre-mark .piece{fill:#48B078;opacity:0;transform:translate(var(--x),var(--y));animation:pre-assemble 1000ms cubic-bezier(.22,1,.36,1) forwards}
+.pre-mark .a{--x:44px;--y:-44px;animation-delay:80ms}
+.pre-mark .b{--x:-44px;--y:-44px;animation-delay:170ms}
+.pre-mark .c{--x:-44px;--y:44px;animation-delay:260ms}
+.pre-mark .d{--x:44px;--y:44px;animation-delay:350ms}
+@keyframes pre-assemble{to{opacity:1;transform:translate(0,0)}}
+
+/* Sheen */
+.pre-sheen{transform:translateX(-140%);animation:pre-sheen 1100ms cubic-bezier(.22,1,.36,1) 1150ms forwards}
+@keyframes pre-sheen{to{transform:translateX(140%)}}
+
+/* Wordmark */
+.pre-word{display:flex;margin-top:32px;font-family:'Michroma','Space Grotesk',sans-serif;font-weight:400;font-size:32px;line-height:1;letter-spacing:.16em;margin-right:-.16em;color:#fff}
+.pre-word span{display:inline-block;opacity:0;transform:translateY(10px);animation:pre-rise 700ms cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(900ms + var(--i)*45ms)}
+.pre-tagline{margin-top:12px;font-family:'Inter',sans-serif;font-weight:400;font-size:14px;line-height:20px;color:#B8B8B8;opacity:0;transform:translateY(6px);animation:pre-rise 700ms cubic-bezier(.22,1,.36,1) 1450ms forwards}
+@keyframes pre-rise{to{opacity:1;transform:translateY(0)}}
+
+/* Progress */
+.pre-progress{position:absolute;left:50%;bottom:48px;width:min(320px,calc(100vw - 48px));transform:translateX(-50%);opacity:0;animation:pre-fade 600ms cubic-bezier(.22,1,.36,1) 1200ms forwards;transition:opacity 240ms cubic-bezier(.22,1,.36,1)}
+.is-leaving .pre-progress{opacity:0!important;animation:none}
+@keyframes pre-fade{to{opacity:1}}
+.pre-meta{display:flex;justify-content:space-between;margin-bottom:12px;font:400 12px/16px 'JetBrains Mono',monospace;color:#858B87;font-variant-numeric:tabular-nums}
+.pre-meta .pre-count{color:#B8B8B8}
+.pre-track{position:relative;height:1px;background:rgba(255,255,255,.1);overflow:hidden}
+.pre-fill{position:absolute;inset:0;background:#48B078;transform-origin:left center;transform:scaleX(0)}
+
+@media(max-width:480px){.pre-mark{width:80px}.pre-word{font-size:24px;margin-top:24px}.pre-tagline{font-size:13px}}
+@media(prefers-reduced-motion:reduce){
+  .pre-mark .piece{transform:none;animation:pre-fade 400ms linear forwards}
+  .pre-sheen{display:none}
+  .pre-word span,.pre-tagline{transform:none;animation:pre-fade 400ms linear 200ms forwards}
+  .preloader{transition:opacity 400ms linear}
+  .preloader.is-leaving{transform:none;opacity:0}
+  .is-leaving .pre-stage{transform:none}
+}
+</style>
+</head><body>
+
+<!-- Preloader (runs before React mounts) -->
+<div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading CODLETICS">
+  <div class="pre-stage">
+    <svg class="pre-mark" viewBox="0 0 526 482" aria-hidden="true">
+      <defs>
+        <clipPath id="markClip">
+          <path d="M219.435 13.6535L163.048 57.0003L161.473 59.3919V60.8866L163.993 62.9792L167.773 64.175H177.853L193.604 65.6697L205.575 68.3602L215.34 71.6485L226.366 76.7306L234.241 80.6168L241.801 85.3999L248.102 89.8841L386.393 203.483H387.653L406.869 186.742L413.485 179.268L419.155 170.001L422.935 160.734L425.77 149.374L426.4 140.704L425.77 127.252L425.455 123.964L424.825 120.077L424.51 119.181L424.195 117.985L423.88 117.088L420.415 108.419L417.58 102.739L413.485 97.0587L410.65 93.4714L406.869 89.8841L311.42 16.344L299.134 8.57147L289.369 4.98415L278.658 1.69577L269.523 0.5H262.908H256.607L248.417 1.69577L241.801 3.48943L237.076 4.98415L232.981 6.47887L227.941 8.57147L224.476 10.3651L221.326 12.1588L219.435 13.6535Z"/>
+          <path d="M60.0378 287.187V295.258H57.5177L55.3126 293.764L46.4922 287.187L37.9868 280.61L28.5363 273.435L19.0859 265.364L12.7856 258.189L7.74534 251.015L3.96516 242.046L2.07507 237.263L0.5 229.491V222.914V217.832V212.75L2.07507 205.874L3.96516 200.194L6.17027 195.411L7.74534 192.123L9.32042 189.731L10.8955 187.041L11.8405 185.845L12.7856 184.35L14.0456 182.855L14.9907 181.66L15.9357 180.464L17.5108 178.969L19.0859 177.475L121.466 94.9661L123.041 93.7704L124.616 92.5746L126.506 91.3788L129.026 90.183L132.806 88.6883L138.792 87.1936L145.407 85.9978L150.762 85.101L156.432 84.5031L161.158 84.2042H167.143H180.059L193.604 85.9978L208.095 90.183L217.23 94.0693L226.051 98.8524L232.036 102.739L242.432 111.707L249.362 118.583L244.637 120.077L238.966 122.17L234.871 124.263L228.886 129.046L95.9495 233.377L83.0339 244.139L75.1586 252.808L68.8583 262.076L62.558 275.827L60.0378 287.187Z"/>
+          <path d="M209.04 459.976L106.03 374.777L99.7297 368.798L94.6895 362.222L90.9093 356.841L83.034 340.1L79.5688 321.864V307.515L83.034 293.764L86.8141 280.61L90.9093 272.24L95.9496 263.869L100.99 258.189L106.03 253.406L111.385 249.221L216.285 167.31L231.406 155.652L240.856 150.869L250.937 147.879L255.977 146.982L264.798 146.683H269.838L272.673 146.982L280.233 149.075L288.424 152.662L297.244 158.043L362.767 211.255L366.862 216.038L368.438 219.924V221.419V223.512L367.807 225.903L366.862 227.398L365.602 228.594L363.712 230.388L342.291 248.623L341.346 249.221L340.086 249.819L338.826 250.118H337.881H336.936H335.991H335.361H334.731L333.786 249.52L332.841 248.623L285.589 213.946L277.713 207.967L271.413 205.276L267.318 204.977L264.798 204.678H262.908H260.702H258.497L255.977 205.276L251.882 206.771L249.362 207.967L246.212 210.059L169.663 266.261L167.143 268.353L164.938 270.446L163.363 272.24L162.103 274.033L160.843 276.425L158.638 280.61L157.693 283.002L156.747 285.991L156.117 288.383V293.764L156.747 297.65L157.693 301.237L158.638 304.227L160.528 307.515L162.418 310.803L164.938 314.092L167.143 317.081L176.278 324.854L221.326 360.727L243.692 378.663L262.592 393.013L269.838 397.497L274.248 399.888L281.178 402.878L284.644 404.074L289.684 405.867L293.779 407.063L297.874 407.96L301.969 408.259H304.805H312.365H318.98L322.76 407.96L327.171 407.362L340.716 404.074L355.837 398.095L365.602 393.312L404.034 369.396L406.869 367.901L409.074 367.005L410.965 366.706H413.17H415.375L416.635 367.304L418.21 368.499L419.155 369.695L419.47 370.891V372.087V373.282L419.155 374.179L418.21 375.674L417.58 376.571L415.375 378.663L322.13 456.09L306.695 468.346L297.559 473.429L287.794 477.913L278.343 480.603L273.303 481.201L266.688 481.5H258.812L238.336 477.913L226.996 472.532L217.23 466.553L209.04 459.976Z"/>
+          <path d="M448.766 148.178V141.601V141.302L449.081 141.003H449.396H449.711L450.341 141.302L450.971 141.601L453.807 143.096L456.957 144.89L459.477 146.384L462.312 148.178L466.722 151.466L488.773 167.908L500.744 176.877L507.989 184.051L513.344 190.03L517.44 196.607L520.59 202.287L524.055 213.946L525 218.43V225.305V230.985L524.055 236.964L522.165 243.541L519.33 250.118L516.495 254.901L512.399 260.581L507.989 265.065L500.744 271.642L375.053 362.222L360.247 371.489L347.331 378.066L333.471 382.55L317.72 383.745H304.174L296.299 382.55L284.328 379.56L275.508 375.674L268.263 371.489L262.592 367.603L192.659 311.401L187.619 307.216L186.044 305.123L181.634 298.248L180.374 293.166V289.578L181.634 285.991L184.469 281.806L192.659 274.631L194.864 273.136L195.809 272.539H196.439H197.384L198.644 273.136L200.219 274.332L247.157 309.906L253.142 313.195L260.072 314.988H269.208L280.863 311.401L288.739 306.02L402.459 226.501L409.389 221.12L415.375 215.141L422.935 207.07L428.92 199.297L434.591 190.927L439.001 184.051L443.096 173.887L447.191 161.332L448.766 151.466V148.178Z"/>
+        </clipPath>
+        <linearGradient id="sheenGrad" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+          <stop offset="0.5" stop-color="#fff" stop-opacity="0.22"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g>
+        <path class="piece a" d="M219.435 13.6535L163.048 57.0003L161.473 59.3919V60.8866L163.993 62.9792L167.773 64.175H177.853L193.604 65.6697L205.575 68.3602L215.34 71.6485L226.366 76.7306L234.241 80.6168L241.801 85.3999L248.102 89.8841L386.393 203.483H387.653L406.869 186.742L413.485 179.268L419.155 170.001L422.935 160.734L425.77 149.374L426.4 140.704L425.77 127.252L425.455 123.964L424.825 120.077L424.51 119.181L424.195 117.985L423.88 117.088L420.415 108.419L417.58 102.739L413.485 97.0587L410.65 93.4714L406.869 89.8841L311.42 16.344L299.134 8.57147L289.369 4.98415L278.658 1.69577L269.523 0.5H262.908H256.607L248.417 1.69577L241.801 3.48943L237.076 4.98415L232.981 6.47887L227.941 8.57147L224.476 10.3651L221.326 12.1588L219.435 13.6535Z"/>
+        <path class="piece b" d="M60.0378 287.187V295.258H57.5177L55.3126 293.764L46.4922 287.187L37.9868 280.61L28.5363 273.435L19.0859 265.364L12.7856 258.189L7.74534 251.015L3.96516 242.046L2.07507 237.263L0.5 229.491V222.914V217.832V212.75L2.07507 205.874L3.96516 200.194L6.17027 195.411L7.74534 192.123L9.32042 189.731L10.8955 187.041L11.8405 185.845L12.7856 184.35L14.0456 182.855L14.9907 181.66L15.9357 180.464L17.5108 178.969L19.0859 177.475L121.466 94.9661L123.041 93.7704L124.616 92.5746L126.506 91.3788L129.026 90.183L132.806 88.6883L138.792 87.1936L145.407 85.9978L150.762 85.101L156.432 84.5031L161.158 84.2042H167.143H180.059L193.604 85.9978L208.095 90.183L217.23 94.0693L226.051 98.8524L232.036 102.739L242.432 111.707L249.362 118.583L244.637 120.077L238.966 122.17L234.871 124.263L228.886 129.046L95.9495 233.377L83.0339 244.139L75.1586 252.808L68.8583 262.076L62.558 275.827L60.0378 287.187Z"/>
+        <path class="piece c" d="M209.04 459.976L106.03 374.777L99.7297 368.798L94.6895 362.222L90.9093 356.841L83.034 340.1L79.5688 321.864V307.515L83.034 293.764L86.8141 280.61L90.9093 272.24L95.9496 263.869L100.99 258.189L106.03 253.406L111.385 249.221L216.285 167.31L231.406 155.652L240.856 150.869L250.937 147.879L255.977 146.982L264.798 146.683H269.838L272.673 146.982L280.233 149.075L288.424 152.662L297.244 158.043L362.767 211.255L366.862 216.038L368.438 219.924V221.419V223.512L367.807 225.903L366.862 227.398L365.602 228.594L363.712 230.388L342.291 248.623L341.346 249.221L340.086 249.819L338.826 250.118H337.881H336.936H335.991H335.361H334.731L333.786 249.52L332.841 248.623L285.589 213.946L277.713 207.967L271.413 205.276L267.318 204.977L264.798 204.678H262.908H260.702H258.497L255.977 205.276L251.882 206.771L249.362 207.967L246.212 210.059L169.663 266.261L167.143 268.353L164.938 270.446L163.363 272.24L162.103 274.033L160.843 276.425L158.638 280.61L157.693 283.002L156.747 285.991L156.117 288.383V293.764L156.747 297.65L157.693 301.237L158.638 304.227L160.528 307.515L162.418 310.803L164.938 314.092L167.143 317.081L176.278 324.854L221.326 360.727L243.692 378.663L262.592 393.013L269.838 397.497L274.248 399.888L281.178 402.878L284.644 404.074L289.684 405.867L293.779 407.063L297.874 407.96L301.969 408.259H304.805H312.365H318.98L322.76 407.96L327.171 407.362L340.716 404.074L355.837 398.095L365.602 393.312L404.034 369.396L406.869 367.901L409.074 367.005L410.965 366.706H413.17H415.375L416.635 367.304L418.21 368.499L419.155 369.695L419.47 370.891V372.087V373.282L419.155 374.179L418.21 375.674L417.58 376.571L415.375 378.663L322.13 456.09L306.695 468.346L297.559 473.429L287.794 477.913L278.343 480.603L273.303 481.201L266.688 481.5H258.812L238.336 477.913L226.996 472.532L217.23 466.553L209.04 459.976Z"/>
+        <path class="piece d" d="M448.766 148.178V141.601V141.302L449.081 141.003H449.396H449.711L450.341 141.302L450.971 141.601L453.807 143.096L456.957 144.89L459.477 146.384L462.312 148.178L466.722 151.466L488.773 167.908L500.744 176.877L507.989 184.051L513.344 190.03L517.44 196.607L520.59 202.287L524.055 213.946L525 218.43V225.305V230.985L524.055 236.964L522.165 243.541L519.33 250.118L516.495 254.901L512.399 260.581L507.989 265.065L500.744 271.642L375.053 362.222L360.247 371.489L347.331 378.066L333.471 382.55L317.72 383.745H304.174L296.299 382.55L284.328 379.56L275.508 375.674L268.263 371.489L262.592 367.603L192.659 311.401L187.619 307.216L186.044 305.123L181.634 298.248L180.374 293.166V289.578L181.634 285.991L184.469 281.806L192.659 274.631L194.864 273.136L195.809 272.539H196.439H197.384L198.644 273.136L200.219 274.332L247.157 309.906L253.142 313.195L260.072 314.988H269.208L280.863 311.401L288.739 306.02L402.459 226.501L409.389 221.12L415.375 215.141L422.935 207.07L428.92 199.297L434.591 190.927L439.001 184.051L443.096 173.887L447.191 161.332L448.766 151.466V148.178Z"/>
+      </g>
+      <g clip-path="url(#markClip)">
+        <rect class="pre-sheen" x="-100" y="-20" width="220" height="520" fill="url(#sheenGrad)"/>
+      </g>
+    </svg>
+
+    <div class="pre-word" aria-label="CODLETICS" id="pre-word"></div>
+    <p class="pre-tagline">Build Intelligent Systems</p>
+  </div>
+
+  <div class="pre-progress">
+    <div class="pre-meta"><span>Loading</span><span class="pre-count" id="pre-count">000</span></div>
+    <div class="pre-track"><div class="pre-fill" id="pre-fill"></div></div>
+  </div>
+</div>
+
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
+
+<script>
+(function(){
+  var root=document.getElementById("preloader");
+  var word=document.getElementById("pre-word");
+  var count=document.getElementById("pre-count");
+  var fill=document.getElementById("pre-fill");
+  var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var MIN_MS=3200;
+
+  // Build staggered wordmark
+  word.innerHTML="CODLETICS".split("").map(function(ch,i){
+    return '<span style="--i:'+i+'" aria-hidden="true">'+ch+'</span>';
+  }).join("");
+
+  var raf,start,pageReady=false,shown=0;
+
+  function render(p){
+    shown=p;
+    count.textContent=String(Math.round(p)).padStart(3,"0");
+    fill.style.transform="scaleX("+(p/100)+")";
+  }
+
+  function tick(now){
+    if(!start) start=now;
+    var t=now-start;
+    var base=90*(1-Math.pow(1-Math.min(t/MIN_MS,1),3));
+    var p=base;
+    if(pageReady && t>=MIN_MS){
+      p=Math.min(100,Math.max(shown,base)+2.4);
+    }
+    render(Math.max(shown,p));
+    if(shown>=100) return finish();
+    raf=requestAnimationFrame(tick);
+  }
+
+  function finish(){
+    setTimeout(function(){
+      root.classList.add("is-leaving");
+      setTimeout(function(){
+        root.classList.add("is-done");
+        root.setAttribute("aria-hidden","true");
+        document.body.style.overflow="";
+      },reduced?420:920);
+    },260);
+  }
+
+  // Lock scroll while loading
+  document.body.style.overflow="hidden";
+
+  // Track real page readiness
+  if(document.readyState==="complete"){
+    pageReady=true;
+  } else {
+    window.addEventListener("load",function(){pageReady=true;},{once:true});
+  }
+
+  // Also listen for React app signalling readiness
+  document.addEventListener("codletics:ready",function(){pageReady=true;},{once:true});
+
+  render(0);
+  raf=requestAnimationFrame(tick);
+})();
+</script>
+
+</body></html>
